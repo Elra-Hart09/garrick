@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="version" content="10">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Private</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Garrick">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2b1b2e">
+<link rel="apple-touch-icon" href="lock.png"><link rel="icon" href="lock.png">
+<style>
+:root{color-scheme:dark}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#2b1b2e;color:#fff;font:600 18px/1.4 "Trebuchet MS",system-ui,sans-serif}
+main{width:min(420px,86vw);text-align:center}h1{font-size:26px;margin:0 0 6px;color:#d9b25a}p{margin:0 0 18px}
+form[hidden]{display:none}label{display:block;margin-bottom:8px}
+input{width:100%;box-sizing:border-box;min-height:50px;padding:0 14px;border:2px solid #d9b25a;border-radius:10px;background:#fffaf0;color:#2b1b2e;font:inherit;margin-bottom:12px}
+button{min-height:50px;padding:0 26px;border:2px solid #d9b25a;border-radius:10px;background:#4a2760;color:#fff;font:inherit}
+button:disabled{opacity:.6}#said{min-height:1.4em;margin-top:16px}
+</style></head><body><main>
+<h1>This door is locked</h1><p id="hint">Know the words, or keep walking.</p>
+<form id="f" hidden><label for="p">Passphrase</label><input id="p" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button id="b">Open</button></form>
+<p id="said" role="status"></p></main>
+<script>
+// Everything behind this door is encrypted (AES-GCM, key from the passphrase). Made by lock.py: don't edit the files here by hand.
+(async()=>{
+const SALT='3WpwhSDXkrXfUeFUNkSYFg==',ROUNDS=600000,LIST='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',KEEP='garrick-door',SHELF='garrick-files';
+const $=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),said=s=>{$('said').textContent=s};
+const imp=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+const open=async(key,data)=>new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12)},key,data.subarray(12)));
+async function derive(words){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(words.toLowerCase().trim().split(/[^a-z0-9]+/).filter(Boolean).join(' ')),'PBKDF2',false,['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:un(SALT),iterations:ROUNDS},base,256));
+}
+const list=async key=>JSON.parse(new TextDecoder().decode(await open(key,un(LIST))));
+async function enter(key,files){
+  $('f').hidden=true;$('hint').textContent='Letting you in.';
+  let shelf=null;try{shelf=await caches.open(SHELF)}catch{}                 // scrambled copies stay on the device, so he opens fast
+  const names=Object.entries(files),got={};let n=0;
+  const one=async([path,[file,type]])=>{
+    const url='d/'+file;let data=null;
+    for(let go=0;!data;go++){
+      try{
+        let r=go?null:await shelf?.match(url).catch(()=>null);const old=!!r;
+        if(!r){r=await fetch(url);if(!r.ok)throw Error(r.status)}
+        const raw=new Uint8Array(await r.arrayBuffer());data=await open(key,raw);
+        if(!old)shelf?.put(url,new Response(raw)).catch(()=>{});
+      }catch(e){if(go>3)throw e;if(go)await new Promise(f=>setTimeout(f,600*go))}
+    }
+    got[path]=[data,type];said('Waking him up: '+Math.round(++n/names.length*100)+'%');
+  };
+  const queue=names.slice();await Promise.all(Array.from({length:6},async()=>{while(queue.length)await one(queue.shift())}));
+  try{const want=new Set(names.map(([,[f]])=>'/d/'+f));for(const q of await shelf.keys())if(![...want].some(w=>q.url.endsWith(w)))shelf.delete(q)}catch{}
+  const lair={};for(const p in got)if(p!=='index.html')lair[p]=URL.createObjectURL(new Blob([got[p][0]],{type:got[p][1]}));
+  window.__lair=lair;
+  const page=new TextDecoder().decode(got['index.html'][0]).replace(/\b(src|href)="([^":?]+)(\?[^"]*)?"/g,(all,a,p)=>lair[p]?`${a}="${lair[p]}"`:all);
+  document.open();document.write(page);document.close();
+}
+const sorry=()=>{$('hint').textContent='';said("He couldn't get to the door. Check the internet, then reload this page.")};
+let raw=null;try{raw=localStorage.getItem(KEEP)}catch{}
+if(raw){let key,files;try{key=await imp(un(raw));files=await list(key)}catch{}if(files)return enter(key,files).catch(sorry)}
+$('f').hidden=false;
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();$('b').disabled=true;said('Trying the lock...');
+  try{
+    const bits=await derive($('p').value),key=await imp(bits);let files;
+    try{files=await list(key)}catch{said("That's not it.");$('b').disabled=false;return}
+    try{localStorage.setItem(KEEP,btoa(String.fromCharCode(...bits)))}catch{}
+    await enter(key,files).catch(()=>{sorry()});
+  }catch{said('This browser is too old to open the lock.');$('b').disabled=false}
+});
+})();
+</script></body></html>
